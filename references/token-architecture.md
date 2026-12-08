@@ -59,7 +59,7 @@ Decisions that only make sense because a specific component exists. Examples:
 ```text
 list-item/filled/bg/hover
 list-item/density/compact/gap
-text-input/focus-ring/color
+text-input/border/focus/color
 ```
 
 The lifecycle of a CST follows the component API. If states, anatomy, or variants change, the CST may change with them.
@@ -72,6 +72,18 @@ The lifecycle of a CST follows the component API. If states, anatomy, or variant
 - Do not create tokens for layout behavior that should remain content- or container-driven.
 - Do not create distinct tokens only to make a matrix look complete; a real design decision must exist.
 - Multiple CSTs may reference the same Alias when their semantics are distinct but their current values are equal.
+
+### CST border group
+
+Use `border` for CSTs that describe a component's border treatments. Group state-specific border treatments under `border/<state>/<property>`. Preserve any component or variant segments that precede `border`.
+
+```text
+list-item/border/focus/color
+list-item/border/focus/width
+list-item/border/focus/offset
+```
+
+Add sibling state groups only when the component contract defines a distinct border treatment for those states. The `focus` subgroup describes the visible focus indicator and can cover a stroke or an outer ring. Existing `focus-ring/*` Alias paths can continue to supply those values.
 
 ## Product-specific CST
 

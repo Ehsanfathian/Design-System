@@ -69,12 +69,12 @@ Disabled
 
 ## Focus contract
 
-Focus Ring is semantically independent from the component's normal border. An implementation may render an outer ring or change the visible border, but it must preserve the focus-indicator meaning and meet accessibility requirements.
+The focus indicator has its own `focus` subgroup under the [CST `border` group](../token-architecture.md#cst-border-group). Its purpose is independent of the component's normal border. An implementation may render an outer ring or change the visible border while preserving the focus indicator's accessibility requirements.
 
 ```text
-list-item/focus-ring/color  → focus-ring/color
-list-item/focus-ring/width  → focus-ring/width
-list-item/focus-ring/offset → focus-ring/offset
+list-item/border/focus/color  → focus-ring/color
+list-item/border/focus/width  → focus-ring/width
+list-item/border/focus/offset → focus-ring/offset
 ```
 
 ## Required Alias tokens
@@ -106,9 +106,9 @@ list-item/filled/bg/pressed
 list-item/filled/bg/loading
 list-item/filled/bg/disabled
 
-list-item/focus-ring/color
-list-item/focus-ring/width
-list-item/focus-ring/offset
+list-item/border/focus/color
+list-item/border/focus/width
+list-item/border/focus/offset
 
 list-item/density/compact/padding-inline
 list-item/density/compact/padding-block
